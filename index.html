@@ -92,6 +92,9 @@ textarea {
   border-radius: 6px; background: #fffafd; color: var(--encre); min-height: 110px;
 }
 body.clavier-ouvert { padding-bottom: 60vh; }
+body.clavier-ouvert .carte-saisie { position: fixed; top: 0; left: 0; right: 0; z-index: 100; margin: 0; border-radius: 0 0 16px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+body.clavier-ouvert .carte-saisie > .petit:not(#mot-msg), body.clavier-ouvert .carte-saisie > h2, body.clavier-ouvert .carte-saisie > .suivi, body.clavier-ouvert .carte-saisie > .gp { display: none; }
+
 .rep { margin: 8px 0; padding: 8px 0; border-bottom: 1px solid #e3d6e8; line-height: 1.4; }
 details.repli > summary { font-size: 24px; font-weight: bold; cursor: pointer; padding: 6px 0; }
 details.ex { margin: 8px 0; padding: 6px 10px; border: 2px solid #e3d6e8; border-radius: 8px; background: #fff; }
@@ -3261,12 +3264,12 @@ function startMots(mi, ti, gi) {
     items.push(pool[idx]);
     pool.splice(idx, 1);
   }
-  dm = { mi: mi, ti: ti, gi: gi, d: d, items: items, i: 0, ok: 0, bad: [] };
+  dm = { mi: mi, ti: ti, gi: gi, d: d, items: items, i: 0, ok: 0, bad: [], rep: [] };
   showMot();
 }
 function showMot() {
   var it = dm.items[dm.i], total = dm.items.length;
-  var h = '<div class="carte"><span class="gp" style="background:' + GROUPES[it.g].c + '">' + GROUPES[dm.gi].nom + '</span>';
+  var h = '<div class="carte carte-saisie"><span class="gp" style="background:' + GROUPES[it.g].c + '">' + GROUPES[dm.gi].nom + '</span>';
   h += '<div class="suivi">Mot ' + (dm.i + 1) + ' sur ' + total + ' · Dictée ' + dm.d.n + '</div>';
   h += '<h2>' + CATS[it.cat].un + '</h2>';
   h += '<p class="petit">Touche « Écouter », puis écris le mot (avec son article si c\'est un nom).</p>';
@@ -3287,13 +3290,12 @@ function showMot() {
   /* Le clavier de l'iPad ne doit pas cacher la zone d'écriture : place en bas et zone remontée (le bouton Écouter reste visible) */
   function remonteMot() {
     document.body.className = (document.body.className || "") + " clavier-ouvert";
-    window.setTimeout(function () {
-      var y = inp.getBoundingClientRect().top + (window.pageYOffset || 0) - 170;
-      window.scrollTo(0, y < 0 ? 0 : y);
-    }, 350);
+    window.scrollTo(0, 0);
+    window.setTimeout(function () { window.scrollTo(0, 0); }, 120);
+    window.setTimeout(function () { window.scrollTo(0, 0); }, 450);
   }
   inp.addEventListener("focus", remonteMot, false);
-  inp.addEventListener("blur", function () { document.body.className = (document.body.className || "").replace(/\s*clavier-ouvert/g, ""); }, false);
+  inp.addEventListener("blur", function () { window.setTimeout(function () { document.body.className = (document.body.className || "").replace(/\s*clavier-ouvert/g, ""); }, 700); }, false);
   bind("b-verif", function () {
     if (verifie) { return; }
     var rep = normMot(inp.value);
@@ -3305,6 +3307,7 @@ function showMot() {
     if (!state.mots[key]) { state.mots[key] = { n: 0, w: 0 }; }
     state.mots[key].n++;
     if (ok) { dm.ok++; } else { state.mots[key].w++; dm.bad.push(vars.join(" ou ")); }
+    dm.rep.push({ q: "Mot " + (dm.i + 1) + " · " + CATS[it.cat].un + " (dictée)", r: cutTxt(inp.value, 60), b: vars.join(" ou "), ok: ok ? 1 : 0 });
     saveState();
     var m = ok ? '<div class="retour ok"><strong>Bravo ! 🎉</strong> ' + esc(vars.join(" ou ")) + '</div>'
               : '<div class="retour ko"><strong>Pas grave, on apprend ! 💪</strong> Ça s\'écrit : <strong>' + esc(vars.join(" ou ")) + '</strong></div>';
@@ -3319,6 +3322,7 @@ function finishMots() {
   var s = pct10(dm.ok, dm.items.length);
   state.history.push({ h: heureNow(), d: today(), k: "dictee", g: "dictee" + dm.d.n, t: "Dictée " + dm.d.n + " · mots (" + GROUPES[dm.gi].nom + ")", s: s, w: [], e: "", q: "", l: 0 });
   if (state.history.length > 200) { state.history = state.history.slice(state.history.length - 200); }
+  logExercice({ id: new Date().getTime(), d: today(), h: heureNow(), k: "dictee", g: "dictee" + dm.d.n, t: "Dictée " + dm.d.n + " · mots (" + GROUPES[dm.gi].nom + ")", s: s, n: dm.items.length, ok: dm.ok, qs: dm.rep || [], w: "", qe: "", tx: "" });
   saveState();
   var etoiles = s >= 10 ? "★★★" : (s >= 8 ? "★★☆" : (s >= 6 ? "★☆☆" : "☆☆☆"));
   var h = '<div class="carte" style="text-align:center"><div class="etoiles">' + etoiles + '</div><div class="note">' + dm.ok + ' / ' + dm.items.length + '</div>';
