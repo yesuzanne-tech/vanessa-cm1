@@ -2187,8 +2187,8 @@ function showHome() {
 /* Pour ajouter un devoir : une ligne dans DEVOIRS { id, date: "AAAA-MM-JJ" (jour pour lequel il est donné), titre, lecons: [ids] }.
    Le module n'est actif que jusqu'à cette date incluse ; sans devoir actif, le bouton est grisé. */
 var DEVOIRS = [
-  { id: "d20261201", date: "2026-12-01", titre: "Devoirs du mardi 1er décembre", lecons: ["o10", "c5", "calc4", "calc5"],
-    texte: [["Orthographe", "Apprendre O10 + les mots de la dictée 9."], ["Conjugaison", "Revoir C5."], ["Nombres et calculs", "Apprendre Calc 4 et 5."], ["Divers", "Faire signer le mot du cahier de liaison."]] }
+  { id: "d20261203", date: "2026-12-03", titre: "Devoirs du jeudi 3 décembre", lecons: ["o10", "calc4", "calc5", "num1", "num10"],
+    texte: [["Nombres et calculs", "Évaluation sur la multiplication de nombres entiers. Savoir écrire les nombres en lettres."], ["Orthographe", "Apprendre O10 + les mots de la dictée 9."], ["Divers", "Apporter un rouleau de papier toilette."]] }
 ];
 var NB_DEV_SERIES = 5, NB_DEV_Q = 10;
 var NOMS_JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], NOMS_MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -2242,10 +2242,46 @@ function calculDe(lid) {
   return { q: fmtNb(x) + " × " + y + " =", o: [fmtNb(r), fmtNb(d1), fmtNb(d2)], a: 0, why: fmtNb(x) + " × " + y + " = " + fmtNb(r) + ".", lid: lid };
 }
 function estCalcul(q) { return /\d/.test(q) && !/[A-Za-z\u00C0-\u00D6\u00D8-\u00FF]/.test(q); }
+var U_LET = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"];
+var D_LET = ["", "", "vingt", "trente", "quarante", "cinquante", "soixante"];
+function lettres99(n, fin) {
+  if (n < 20) { return U_LET[n]; }
+  if (n < 70) { var d = Math.floor(n / 10), u = n % 10; return D_LET[d] + (u === 0 ? "" : (u === 1 ? "-et-un" : "-" + U_LET[u])); }
+  if (n < 80) { return "soixante-" + (n === 71 ? "et-onze" : U_LET[n - 60]); }
+  if (n === 80) { return fin ? "quatre-vingts" : "quatre-vingt"; }
+  return "quatre-vingt-" + U_LET[n - 80];
+}
+function lettres999(n, fin) {
+  var h = Math.floor(n / 100), r = n % 100, t = "";
+  if (h > 0) { t = (h === 1 ? "cent" : U_LET[h] + "-cent") + (h > 1 && r === 0 && fin ? "s" : ""); }
+  if (r > 0) { t += (t ? "-" : "") + lettres99(r, fin); }
+  return t;
+}
+function enLettres(n) {
+  if (n === 0) { return "zéro"; }
+  var m = Math.floor(n / 1000), r = n % 1000, t = "";
+  if (m > 0) { t = (m === 1 ? "mille" : lettres999(m, false) + "-mille"); }
+  if (r > 0) { t += (t ? "-" : "") + lettres999(r, true); }
+  return t;
+}
+/* Une question « écrire le nombre en lettres » neuve par mini-quiz */
+function lettresDe(min, max) {
+  var n = entier(min, max), ch = String(n), opts = [enLettres(n)], essais = 0;
+  while (opts.length < 3 && essais < 40) {
+    essais++;
+    var p = Math.floor(Math.random() * ch.length), c = String(entier(0, 9)), m;
+    m = ch.slice(0, p) + c + ch.slice(p + 1);
+    if (m.charAt(0) === "0") { continue; }
+    var l = enLettres(parseInt(m, 10));
+    if (opts.indexOf(l) < 0) { opts.push(l); }
+  }
+  return { q: fmtNb(n) + " s'écrit en lettres :", o: opts, a: 0, why: fmtNb(n) + " = " + opts[0] + ".", lid: "num10" };
+}
 function buildDevQuiz(d, serie) {
   var pool = devPool(d), out = [], i, cal = [], c, base = [];
   if (pool.length === 0) { return []; }
   for (i = 0; i < d.lecons.length; i++) { c = calculDe(d.lecons[i]); if (c) { cal.push(c); } }
+  if (d.lecons.indexOf("num1") >= 0 || d.lecons.indexOf("num10") >= 0) { cal.push(lettresDe(1000, 9999)); cal.push(lettresDe(10000, 999999)); }
   /* un seul calcul par leçon de calcul : on retire les autres calculs bruts du lot */
   for (i = 0; i < pool.length; i++) {
     if (cal.length && (pool[i].lid === "calc4" || pool[i].lid === "calc5") && estCalcul(pool[i].l.exos[pool[i].e].qs[pool[i].q].q)) { continue; }
