@@ -3368,7 +3368,6 @@ function showMot() {
     if (!state.prog) { state.prog = {}; }
     if (dm.i + 1 < dm.items.length) { state.prog[dm.pk] = { items: dm.items, i: dm.i + 1, ok: dm.ok, bad: dm.bad, rep: dm.rep }; } else { delete state.prog[dm.pk]; }
     saveState();
-    saveState();
     var m = ok ? '<div class="retour ok"><strong>Bravo ! 🎉</strong> ' + esc(vars.join(" ou ")) + '</div>'
               : '<div class="retour ko"><strong>Pas grave, on apprend ! 💪</strong> Ça s\'écrit : <strong>' + esc(vars.join(" ou ")) + '</strong></div>';
     var last = (dm.i === dm.items.length - 1);
@@ -3403,7 +3402,7 @@ function showDicteeTexte(mi, ti, gi, texte) {
   var phrases = texte.match(/[^.!?]+[.!?]+(?:\s*»)?/g) || [texte];
   for (var p = 0; p < phrases.length; p++) { phrases[p] = phrases[p].replace(/^\s+|\s+$/g, ""); }
   var i = 0;
-  var h = '<div class="carte"><h2>Dictée ' + d.n + ' · ' + esc(d.t) + '</h2>';
+  var h = '<div class="carte"><h2>Dictée ' + d.n + '</h2>';
   h += '<span class="gp" style="background:' + GROUPES[gi].c + '">' + GROUPES[gi].nom + '</span>';
   h += '<p class="petit">Écris sur ta feuille. Touche « Écouter » pour entendre la phrase, « Phrase suivante » pour continuer. À la fin, montre le texte pour te corriger.</p>';
   h += '<div class="suivi" id="d-num"></div>';
