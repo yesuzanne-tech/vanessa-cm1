@@ -131,7 +131,7 @@ label.bouton { cursor: pointer; }
 .pastille { display: inline-block; font-size: 15px; font-weight: bold; padding: 2px 10px; border-radius: 12px; background: #ffc83d; color: #2a1a33; }
 input.mot { width: 100%; font-family: var(--police); font-size: 26px; padding: 12px; margin-top: 12px; border: 3px solid var(--terre); border-radius: 6px; background: #fffafd; color: var(--encre); }
 input.mot:focus { outline: 4px solid var(--or); outline-offset: 2px; }
-.gp { display: inline-block; font-size: 15px; font-weight: bold; padding: 2px 10px; border-radius: 12px; color: #2a1a33; margin: 8px 0 4px 0; }
+.gp { background-origin: border-box; display: inline-block; font-size: 15px; font-weight: bold; padding: 2px 10px; border-radius: 12px; color: #2a1a33; margin: 8px 0 4px 0; }
 .lecon-txt { font-size: 21px; line-height: 1.7; background: #fff7fc; border-left: 8px solid #9b3fb5; padding: 14px 16px; border-radius: 4px; margin: 10px 0 0 0; }
 </style>
 </head>
@@ -744,8 +744,8 @@ var GEN = {"romains":[{"q":"Combien vaut VI ?","o":["6","7","5","16"],"a":0,"why
 
 /* ---------- Dictées de Vanessa (mots par groupe : rouge et jaune, vert, violet) ---------- */
 var DICTEES = [{"n":4,"t":"La grotte de Lascaux","g":[{"n":["un an","la peinture","l'artiste","la grotte","un animal/des animaux","le signe"],"v":["réaliser","voir"],"a":["pariétal","nombreux","impressionnant","mystérieux"],"i":["jadis","(il) y (a)","aussi","mais","plus","souvent","pendant","très","peu","entre","beaucoup"]},{"n":["un être","la Préhistoire","le personnage","la scène","le chasseur","un bison","le combat"],"v":["raconter"],"a":["humain","entier","blessé"],"i":["au fond"]},{"n":["le spécialiste","l'homme"],"v":["étonner"],"a":["dessiné"],"i":["précisément"]}]},{"n":5,"t":"Les Quatre Saisons","g":[{"n":["la musique","l'Europe","un instrument","la mélodie","le violon"],"v":["jouer","composer"],"a":["classique","différent"],"i":["chaque","d'abord","ensemble","ensuite","enfin","avec","sous","dans"]},{"n":["l'arrivée","le printemps","un oiseau/des oiseaux","l'été","l'orage","la pluie","un insecte"],"v":["décrire","se coucher","partir"],"a":["premier/première","deuxième","petit","fort","affolé","fleuri","chanteur"],"i":[]},{"n":["l'automne","le chasseur","le chien","le froid","la neige","l'hiver"],"v":["raconter"],"a":["troisième","fidèle","dernier","long/longue"],"i":[]}]},{"n":6,"t":"La trahison des images","g":[{"n":["la fête","une année","un artiste","la femme","le modèle"],"v":["rencontrer","rêver","devenir","déménager","gagner","dessiner"],"a":["belge","forain"],"i":["quand","plusieurs","plus","tard","d'abord","ensuite","près","là","comme","avec"]},{"n":["la publicité","une affiche","France","Paris","un époux"],"v":["s'installer"],"a":["entier"],"i":[]},{"n":["un peintre","le mot","le poète","l'écrivain","le musicien","le rêve","l'imagination","le hasard","l'image"],"v":["s'intéresser","jouer"],"a":["étrange"],"i":[]}]},{"n":7,"t":"Persée et Méduse","g":[{"n":["une tête","la mère","une créature","le cheveu/les cheveux","le serpent","la pierre"],"v":["apporter","épouser","regarder","devoir"],"a":["monstrueux/monstrueuse","vivant"],"i":["celui-ci","dont","aussitôt","avec","puis","afin de","dans","sans","sur","soudain"]},{"n":["un dieu/des dieux","un conseil","un objet","une sandale","la montagne","le casque"],"v":["donner","rejoindre","se coiffer","habiter","être"],"a":["magique","ailé","invisible"],"i":[]},{"n":["un bouclier","le reflet"],"v":["risquer","bondir","pouvoir"],"a":["terrible","pétrifié"],"i":[]}]},{"n":8,"t":"La naissance de Vénus","g":[{"n":["le tableau","la scène","la naissance","le dieu/la déesse","la beauté","le coquillage","le rivage","le vent"],"v":["représenter","naviguer"],"a":["inspiré","gigantesque","guidé"],"i":["celui-ci","sur","vers"]},{"n":["la chevelure","la gauche","la femme","la fleur"],"v":["distinguer","souffler"],"a":["habillé","long"],"i":["autour","seulement","à côté de"]},{"n":["la droite","l'œuvre","le printemps","l'arrivée"],"v":["guetter","recouvrir"],"a":["grand","fleuri"],"i":["également"]}]},{"n":9,"t":"Le château de Bonaguil","g":[{"n":["Moyen Âge","le château/les châteaux","un habitant","la hauteur","la vue","la tour","la région","un rempart"],"v":["protéger"],"a":["fort","construit","plongeant","large"],"i":["ainsi","plusieurs","sans","lorsque","quelquefois","souvent","aussi","parfois","plus"]},{"n":["un ennemi","un seigneur","la famille","le donjon"],"v":["voir","permettre","être","surgir","loger"],"a":["haut"],"i":[]},{"n":["le cas","le villageois","le danger","la puissance","l'argent","le travail/les travaux"],"v":["se réfugier"],"a":["grand","prestigieux"],"i":[]}]},{"n":10,"t":"Jaune-rouge-bleu","g":[{"n":["un jour","un atelier","le tableau","l'envers","un sens","la réalité"],"v":["raconter","chercher","représenter"],"a":["subjugué","intéressant","débarrassé"],"i":["plus","dans","pour","mais","selon"]},{"n":["une émotion","la couleur","la droite","la composition","la ligne","la gauche"],"v":["traduire"],"a":["géométrique","organisé","brisé","utilisé","chaud","froid"],"i":[]},{"n":["un rectangle","la croix","le cercle","le cœur","une image","une imagination"],"v":["pouvoir","voir"],"a":["jaune","rouge","bleu"],"i":[]}]},{"n":11,"t":"Summertime","g":[{"n":["le début","le siècle","le jazz","le chant","le champ","l'Amérique","un esclave","l'Afrique","un artiste","la force"],"v":["inventer","travailler"],"a":["noir","inspiré"],"i":["qui","dans","pour","quand","surtout","comme","encore","très","aujourd'hui","quelquefois","sans"]},{"n":["un instrument","la guitare","le piano","la trompette","la batterie","le rôle","la musique"],"v":["écouter","entendre","exister"],"a":["important","certain"],"i":[]},{"n":["la possibilité","le musicien"],"v":["jouer","improviser"],"a":[],"i":["au fur et à mesure"]}]},{"n":12,"t":"Le château de Chambord","g":[{"n":["le temps","la paix","une citadelle","un palais","un château","l'art","un aperçu","la Renaissance"],"v":["s'installer","donner"],"a":["moderne","abandonné","luxueux"],"i":["pour","ailleurs","mais","lors"]},{"n":["la façade","la fenêtre","la meurtrière","la tour","le fossé","la pièce","l'invité"],"v":["remplacer/remplaçant","défendre","recevoir"],"a":["percé","nombreux","français","étranger"],"i":[]},{"n":["l'escalier","une hélice","la façon","la personne","l'inventeur"],"v":["penser","descendre"],"a":["central","conçu"],"i":[]}]},{"n":13,"t":"Les Très Riches Heures du duc de Berry","g":[{"n":["l'invention","l'imprimerie","la peau","le mois","la main","une année","le travail","le minéral","le végétal","la couleur","un joyau","un animal"],"v":["fabriquer","demander"],"a":["médiéval","copié"],"i":["avant","parfois","voici","plusieurs","sur","pour","dont"]},{"n":["août","le calendrier","le seigneur","le cheval","l'époque","un oiseau","une proie"],"v":["rapporter","représenter"],"a":["accompagné","dressé"],"i":[]},{"n":["le plan","le ruisseau","les gens","le paysan","le paysage","le champ"],"v":["se baigner","travailler"],"a":["dernier","magnifique"],"i":[]}]},{"n":14,"t":"Les mégalithes de Carnac","g":[{"n":["un homme","le monument","le trou","la pierre","le ciel/les ciels/les cieux"],"v":["élever"],"a":["énorme","planté","dressé"],"i":["longtemps","c'est-à-dire","sans","vers","et puis","non","alors","comme","jusqu'à","peut-être","il y a","très","autrefois"]},{"n":["un caillou","la réalité","la hauteur","le mètre","la Préhistoire","l'Antiquité","un auteur","la bande dessinée"],"v":["mesurer","porter"],"a":["gros","orienté"],"i":[]},{"n":["le dieu","le soleil","le lieu","le feu"],"v":["prier","servir"],"a":["sacré","aligné"],"i":["régulièrement"]}]},{"n":15,"t":"Le Lac des cygnes","g":[{"n":["le roi/la reine","le fils/la fille","un homme/une femme","le prince/la princesse","le lac","le cygne","le magicien/la magicienne"],"v":["demander","se promener"],"a":["désespéré","jeune","terrible","transformé"],"i":["au-dessus","en fait","lors","quand"]},{"n":["le soleil","le prisonnier/la prisonnière","un sortilège","le bal","le sorcier/la sorcière","l'ensorceleur/l'ensorceleuse"],"v":["délivrer","se présenter"],"a":["accompagné","victime"],"i":[]},{"n":["une victime","la colère","l'apparence","le séducteur/la séductrice","l'étranger/l'étrangère"],"v":["accepter","comprendre","épouser"],"a":[],"i":[]}]},{"n":16,"t":"Le château de Versailles","g":[{"n":["le château","le trésor","le palais","la puissance","le soleil"],"v":["devenir","montrer"],"a":["principal","national","transformé","beau"],"i":["pour","plus","près de","avec","parmi","y"]},{"n":["le jardin","l'ensemble","le parc","le domaine","un appartement","la glace","le miroir","la galerie"],"v":["se composer","admirer"],"a":["royal","magnifique","flamboyant","nombreux"],"i":[]},{"n":["la fête","un arbuste","la fontaine","une allée","la pelouse"],"v":["organiser"],"a":["taillé","français","original","géométrique","somptueux"],"i":[]}]},{"n":17,"t":"La Dame à la licorne","g":[{"n":["le siècle","la tapisserie","la demeure","le mur","le froid","une série","la dame","la licorne","un panneau"],"v":["accrocher","protéger","comporter"],"a":["précieux","décoratif","médiéval","grand"],"i":["vers","aussi","devant","derrière","parfois","encore","aujourd'hui","ainsi"]},{"n":["une île","le fond","la scène","un animal","la créature","la servante"],"v":["représenter"],"a":["accompagné","bleu","fleuri","printanier","rouge","central","gracieux","fabuleux","autre"],"i":[]},{"n":["un film","un roman","un élève","la salle"],"v":["décorer"],"a":["ancien","fameux"],"i":[]}]},{"n":18,"t":"La Liberté guidant le peuple","g":[{"n":["le milieu","le tableau","la femme","le drapeau","la liberté","le peuple","la main","un personnage"],"v":["brandir","appeler","se révolter"],"a":["bleu","blanc","rouge","autre","français","appelé"],"i":["parmi","plusieurs","avec","dans","enfin","loin","derrière","aussi"]},{"n":["un révolutionnaire","un corps","un soldat","un paysan","le foulard","le pied","la tête","un ouvrier","le côté","le bourgeois","le chapeau"],"v":["franchir","émerger"],"a":["coiffé","mort","noir"],"i":[]},{"n":["la rue","le garçon","le pistolet","le nuage","la fumée"],"v":["apercevoir"],"a":["petit","épais"],"i":[]}]},{"n":19,"t":"La pyramide de Kheops","g":[{"n":["la pyramide","la merveille","un historien","une époque","l'année","la construction","un homme"],"v":["se situer","exiger"],"a":[],"i":["près","selon","pendant","autrefois","bien","entre","depuis","plusieurs"]},{"n":["la pierre","le rayon","le soleil","une feuille","le papier"],"v":["refléter","glisser"],"a":["recouvert","clair","ajusté","impossible"],"i":[]},{"n":["le seuil","un couloir","la chambre","le tombeau","le sommeil"],"v":["accueillir","protéger"],"a":["dernier"],"i":[]}]},{"n":20,"t":"Le Dictateur","g":[{"n":["une action","un pays","un quartier","le dictateur","un Juif","le temps","un barbier"],"v":["se situer","rêver","persécuter"],"a":["imaginaire","contrôlé","juif/juive","doux/douce","amoureux/amoureuse"],"i":["pendant","ainsi","devant","avec","avant","juste","pour","par"]},{"n":["un trait","un millier","le dernier","une personne","le discours"],"v":["se ressembler","arrêter"],"a":["confondu","pacifiste"],"i":[]},{"n":["la situation","l'Europe","une guerre","un film","un portrait"],"v":["s'inspirer"],"a":["politique","second","mondial","ridicule"],"i":[]}]},{"n":21,"t":"La Vague","g":[{"n":["la vague","un arc","le cercle","la gauche","une écume","le bateau","la griffe","la moitié","la pêche","la mer"],"v":["s'élever","rappeler","dévorer"],"a":["bleu"],"i":["dangereusement","plus","qui"]},{"n":["le mont","la tempête","le ciel","le volcan","le Japon","un emblème","le mètre","la planète"],"v":["sembler"],"a":["célèbre","considéré","sacré","fragile","premier"],"i":["derrière","comme","malgré","à côté de","même","bientôt"]},{"n":["le rôle"],"v":["céder","éclater","engloutir"],"a":[],"i":[]}]},{"n":22,"t":"La légende arthurienne","g":[{"n":["le Moyen Âge","un auteur","un récit","une aventure","le chevalier","la légende","la paix","la justice","un exploit"],"v":["servir"],"a":["imaginaire","réuni","différent"],"i":["autour","grâce"]},{"n":["un objectif","un lieu","un ennemi","une épreuve"],"v":["combattre","relever"],"a":["principal","enchanté","cruel","terrible"],"i":["pourquoi","parfois","comme"]},{"n":["un objet","la fée","le personnage","l'enchanteur"],"v":[],"a":["aidé","merveilleux","généreux","célèbre"],"i":[]}]},{"n":23,"t":"La Joconde","g":[{"n":["un âge","un maître","la peinture","une époque"],"v":["dessiner","sculpter","éduquer","influencer"],"a":["jeune","talentueux"],"i":["depuis","toujours"]},{"n":["le portrait","le sourire","une œuvre","la France"],"v":["s'installer","apporter"],"a":["mystérieux","célèbre"],"i":["plusieurs","parmi","avec","peut-être","grâce","aussi","car","déjà"]},{"n":["Paris","un touriste","le musée"],"v":["venir"],"a":["entier","protégé"],"i":[]}]},{"n":24,"t":"La Victoire de Samothrace","g":[{"n":["le monument","la victoire","une statue","un dieu","une déesse","la proue","un bateau"],"v":["composer","ailer","tailler"],"a":["blanc","gris"],"i":["alors"]},{"n":["une œuvre","la bataille","un vol","la guerre"],"v":["commander","déployer","représenter"],"a":[],"i":["surement","très","en train de"]},{"n":["la divinité","un tissu","un manteau","le corps","le vent"],"v":["habiller"],"a":["fin"],"i":[]}]},{"n":25,"t":"Le Bassin aux nymphéas","g":[{"n":["le soleil","une impression","le peintre","le mouvement","la réalité","le nom","un impressionniste","la perception"],"v":["représenter","exprimer"],"a":[],"i":["avec","mais"]},{"n":["la peinture","l'invention","un atelier","la profession","la mission","la lumière","la variation","le ciel","l'eau"],"v":["quitter","penser","s'exercer","saisir"],"a":[],"i":["depuis","en effet","dehors","bien","tard","plus"]},{"n":["la précision","l'apparition","le style","l'exposition","la passion"],"v":["choquer","exclure"],"a":[],"i":["tellement"]}]},{"n":26,"t":"Nanas : Les Trois Grâces","g":[{"n":["la sculpture","la femme","le cœur","le travail","une apparence","un homme","la taille","un géant"],"v":["représenter","rendre"],"a":["féminin","joyeux/joyeuse","léger/légère","menaçant"],"i":["aussi","sous","mais"]},{"n":["l'extérieur","une place","la société","un art","la ville","la domination"],"v":["installer","résister"],"a":["important"],"i":["souvent","comme","pour","dans","même"]},{"n":["la crainte","le critique","le ventre","l'armée"],"v":["inspirer","piétiner","danser"],"a":[],"i":[]}]}];
-var DICTEE_TEXTES = {"7":{"1":"Méduse est une créature monstrueuse. Elle habite sur la montagne. Ses cheveux sont des serpents vivants. Persée, dont la mère doit épouser un dieu, doit rejoindre Méduse. Un dieu lui donne un conseil : « Tu dois regarder Méduse avec un objet. » Les dieux lui apportent des objets magiques : une sandale ailée, un casque. Persée se coiffe du casque afin de rejoindre Méduse. Celui-ci est invisible. Puis il est dans la montagne. Soudain, Méduse est sans tête. Aussitôt, la tête est sur la pierre."},"8":{"1":"Le tableau représente la scène de la naissance de Vénus. La déesse navigue sur un coquillage gigantesque guidé vers le rivage. Sur la gauche, on distingue une femme habillée, une fleur, un dieu inspiré. Celui-ci souffle à côté de la déesse. Le vent souffle seulement autour de la chevelure longue, la beauté de la déesse."},"9":{"1":"Au Moyen Âge, le château de Bonaguil est construit dans la région pour protéger les habitants. Le seigneur et sa famille logent dans le donjon. Il est haut. Depuis la hauteur de la tour, la vue est plongeante et on voit souvent un ennemi surgir. Ainsi, les remparts, larges et forts, permettent aussi de protéger le château. Lorsque la nuit tombe, plusieurs gardes restent sans dormir. Parfois, quelquefois, le seigneur est plus attentif.","0":"Au Moyen Âge, le château de Bonaguil est construit dans la région pour protéger les habitants. C'est un château fort avec de larges remparts. Depuis la hauteur de la tour, la vue est plongeante et on surveille souvent la vallée. Lorsque la nuit tombe, plusieurs gardes restent sans dormir. Ainsi, quelquefois, ils racontent des histoires. Parfois, il fait très froid, mais ils restent aussi plus attentifs que les gardes des autres châteaux."}};
-var GROUPES = [ { nom: "Rouge et jaune", c: "#ffb347" }, { nom: "Vert", c: "#8fd19e" }, { nom: "Violet", c: "#c9a7eb" } ];
+var DICTEE_TEXTES = {"7":{"1":"Méduse est une créature monstrueuse. Elle habite sur la montagne. Ses cheveux sont des serpents vivants. Persée, dont la mère doit épouser un dieu, doit rejoindre Méduse. Un dieu lui donne un conseil : « Tu dois regarder Méduse avec un objet. » Les dieux lui apportent des objets magiques : une sandale ailée, un casque. Persée se coiffe du casque afin de rejoindre Méduse. Celui-ci est invisible. Puis il est dans la montagne. Soudain, Méduse est sans tête. Aussitôt, la tête est sur la pierre."},"8":{"1":"Le tableau représente la scène de la naissance de Vénus. La déesse navigue sur un coquillage gigantesque guidé vers le rivage. Sur la gauche, on distingue une femme habillée, une fleur, un dieu inspiré. Celui-ci souffle à côté de la déesse. Le vent souffle seulement autour de la chevelure longue, la beauté de la déesse."},"9":{"1":"Le château de Bonaguil, construit au Moyen Âge, est un lieu fort. Le seigneur et sa famille logent dans le donjon, une tour haute. Depuis la hauteur, la vue est plongeante sur la région : on peut voir un ennemi surgir sans être vu. Lorsque le danger est là, les habitants se protègent derrière de larges remparts. Ainsi, plusieurs soldats veillent souvent, aussi la nuit. Parfois, quelquefois, le donjon permet d'être plus tranquille.","0":"Au Moyen Âge, le château de Bonaguil est construit dans la région pour protéger les habitants. C'est un château fort avec de larges remparts. Depuis la hauteur de la tour, la vue est plongeante et on surveille souvent la vallée. Lorsque la nuit tombe, plusieurs gardes restent sans dormir. Ainsi, quelquefois, ils racontent des histoires. Parfois, il fait très froid, mais ils restent aussi plus attentifs que les gardes des autres châteaux."}};
+var GROUPES = [ { nom: "Rouge et jaune", c: "linear-gradient(90deg,#ff8a80,#ffe066)" }, { nom: "Vert", c: "#8fd19e" }, { nom: "Violet", c: "#c9a7eb" } ];
 var CATS = [ { k: "n", nom: "Noms", un: "Un nom" }, { k: "v", nom: "Verbes", un: "Un verbe" }, { k: "a", nom: "Adjectifs", un: "Un adjectif" }, { k: "i", nom: "Mots invariables", un: "Un mot invariable" } ];
 function themesDictees() {
   var r = [];
@@ -2325,7 +2325,8 @@ function showDevoir(id) {
     }
   }
   var dti = d.dictee ? themeDictee(d.dictee) : -1;
-  if (dti >= 0) { h += '<button class="option" id="ddict">✍️ Dictée ' + d.dictee + ' · écouter et écrire les mots</button>'; }
+  var dtxt = (dti >= 0 && DICTEE_TEXTES[String(d.dictee)]) ? DICTEE_TEXTES[String(d.dictee)][String(d.groupe || 0)] : "";
+  if (dti >= 0) { h += '<div class="duo"><button class="option" id="ddict">✍️ Dictée ' + d.dictee + ' · les mots</button>' + (dtxt ? '<button class="option" id="ddtxt">📝 Dictée ' + d.dictee + ' · le texte</button>' : '') + '</div>'; }
   h += '</div><div class="carte"><p><b>2. Les mini-quiz</b></p><p class="petit">Un seul mini-quiz est actif à la fois : fais-le pour débloquer le suivant. Chaque mini-quiz reprend toutes les leçons du devoir.</p>';
   var actif = 0;
   while (actif < NB_DEV_SERIES && sc[actif] !== undefined) { actif++; }
@@ -2346,7 +2347,7 @@ function showDevoir(id) {
       bind("dx" + n, function () { startEx(exoMixte(xx.l), { kind: "lecon", g: xx.t.id, lid: xx.l.id, back: function () { showDevoir(id); } }); });
     })(i);
   }
-  if (dti >= 0) { bind("ddict", function () { startMots(1, dti, (d.groupe || 0), 15, id); }); }
+  if (dti >= 0) { bind("ddict", function () { choixModeMots(1, dti, (d.groupe || 0), 15, id); }); if (dtxt) { bind("ddtxt", function () { showDicteeTexte(1, dti, (d.groupe || 0), dtxt, id); }); } }
   for (k = 0; k < NB_DEV_SERIES; k++) { (function (n) { bind("dq" + n, function () { lancerDevQuiz(id, n); }); })(k); }
 }
 /* Un exercice par leçon : 10 questions tirées au hasard dans tous les exercices de la leçon */
@@ -2731,10 +2732,10 @@ function finishEx() {
 
 function showResult(info) {
   var s = info.s, ctx = cur.ctx;
-  var etoiles = s >= 10 ? "★★★" : (s >= 8 ? "★★☆" : (s >= 6 ? "★☆☆" : "☆☆☆"));
+  var etoiles = s >= 9 ? "★★★" : (s >= 7 ? "★★☆" : (s >= 5 ? "★☆☆" : "☆☆☆"));
   var msg;
-  if (s >= 8) { msg = "Excellent travail !"; }
-  else if (s >= 6) { msg = "C'est bien. Encore un petit effort et tu y es."; }
+  if (s >= 9) { msg = "Excellent travail !"; }
+  else if (s >= 7) { msg = "C'est bien. Encore un petit effort et tu y es."; }
   else { msg = "On s'entraîne encore. Relis bien le texte avant de répondre."; }
   var h = '<div class="carte" style="text-align:center">';
   h += '<div class="etoiles">' + etoiles + '</div>';
@@ -3295,7 +3296,7 @@ function showDicteeGroupe(mi, ti, gi) {
   go(h);
   bind("b-ret", function () { showDictee(mi, ti); });
   bind("b-mots", function () { showDicteeMots(mi, ti, gi); });
-  bind("b-ecris", function () { startMots(mi, ti, gi); });
+  bind("b-ecris", function () { choixModeMots(mi, ti, gi); });
   bind("b-dict", function () { showDicteeTexte(mi, ti, gi, texte); });
 }
 function showDicteeMots(mi, ti, gi) {
@@ -3312,11 +3313,25 @@ function showDicteeMots(mi, ti, gi) {
   h += '<button class="bouton second" id="b-ret">Retour</button>';
   go(h);
   bind("b-ret", function () { showDicteeGroupe(mi, ti, gi); });
-  bind("b-ecris", function () { startMots(mi, ti, gi); });
+  bind("b-ecris", function () { choixModeMots(mi, ti, gi); });
 }
 var dm = null;
 function themeDictee(n) { var t = MATIERES[1].themes || []; for (var i = 0; i < t.length; i++) { if (t[i].idx !== undefined && DICTEES[t[i].idx].n === n) { return i; } } return -1; }
-function startMots(mi, ti, gi, nbMax, devId) {
+function choixModeMots(mi, ti, gi, nbMax, devId) {
+  var d = DICTEES[MATIERES[mi].themes[ti].idx];
+  var pk = "mots|" + d.n + "|" + gi + "|" + (devId || ""), sv = state.prog && state.prog[pk];
+  if (state.prog && state.prog[pk]) { delete state.prog[pk]; }
+  var h = '<div class="carte"><h2>Dictée ' + d.n + ' · les mots</h2><span class="gp" style="background:' + GROUPES[gi].c + '">' + GROUPES[gi].nom + '</span>';
+  h += '<p>Comment veux-tu faire ?</p>';
+  h += '<button class="bouton" id="m-feu">✏️ Sur ma feuille (un adulte corrige)</button>';
+  h += '<button class="bouton" id="m-cla">⌨️ Au clavier</button></div>';
+  h += '<button class="bouton second" id="b-ret">Retour</button>';
+  go(h);
+  bind("m-feu", function () { startMots(mi, ti, gi, nbMax, devId, "feuille"); });
+  bind("m-cla", function () { startMots(mi, ti, gi, nbMax, devId, "clavier"); });
+  bind("b-ret", function () { if (devId) { showDevoir(devId); } else { showDicteeGroupe(mi, ti, gi); } });
+}
+function startMots(mi, ti, gi, nbMax, devId, mode) {
   var d = DICTEES[MATIERES[mi].themes[ti].idx];
   var pool = motsGroupe(d, gi), items = [];
   var nb = Math.min(nbMax || 10, pool.length);
@@ -3328,17 +3343,59 @@ function startMots(mi, ti, gi, nbMax, devId) {
     items.push(pool[idx]);
     pool.splice(idx, 1);
   }
-  dm = { mi: mi, ti: ti, gi: gi, d: d, items: items, i: 0, ok: 0, bad: [], rep: [], dev: devId || null };
-  var pk = "mots|" + d.n + "|" + gi + "|" + (devId || ""), sv = state.prog && state.prog[pk];
-  if (sv && sv.items && sv.i > 0 && sv.i < sv.items.length) { dm.items = sv.items; dm.i = sv.i; dm.ok = sv.ok || 0; dm.bad = sv.bad || []; dm.rep = sv.rep || []; }
+  dm = { mi: mi, ti: ti, gi: gi, d: d, items: items, i: 0, ok: 0, bad: [], rep: [], dev: devId || null, mode: mode || "clavier" };
+  var pk = "mots|" + d.n + "|" + gi + "|" + (devId || ""), sv = state.prog && state.prog[pk]; if (state.prog && state.prog[pk]) { delete state.prog[pk]; }
   dm.pk = pk;
   showMot();
 }
+function valideMot(it, vars, ok, rtxt) {
+  var key = dm.d.n + "_" + it.mot;
+  if (!state.mots[key]) { state.mots[key] = { n: 0, w: 0 }; }
+  state.mots[key].n++;
+  if (ok) { dm.ok++; } else { state.mots[key].w++; dm.bad.push(vars.join(" ou ")); }
+  dm.rep.push({ q: "Mot " + (dm.i + 1) + " · " + CATS[it.cat].un + (dm.mode === "feuille" ? " (dictée sur feuille)" : " (dictée)"), r: rtxt, b: vars.join(" ou "), ok: ok ? 1 : 0 });
+  if (!state.prog) { state.prog = {}; }
+  if (dm.i + 1 < dm.items.length) { state.prog[dm.pk] = { items: dm.items, i: dm.i + 1, ok: dm.ok, bad: dm.bad, rep: dm.rep, mode: dm.mode }; } else { delete state.prog[dm.pk]; }
+  saveState();
+  if (dm.mode === "feuille") {
+    if (dm.i + 1 >= dm.items.length) { finishMots(); } else { dm.i++; showMot(); window.setTimeout(function () { var b = document.getElementById("b-ecoute"); if (b) { b.click(); } }, 150); }
+    return;
+  }
+  var m = ok ? '<div class="retour ok"><strong>Bravo ! 🎉</strong> ' + esc(vars.join(" ou ")) + '</div>'
+            : '<div class="retour ko"><strong>Pas grave, on apprend ! 💪</strong> Ça s\'écrit : <strong>' + esc(vars.join(" ou ")) + '</strong></div>';
+  var last = (dm.i === dm.items.length - 1);
+  document.getElementById("retour").innerHTML = m + '<button class="bouton" id="b-next">' + (last ? "Continuer" : "Mot suivant") + '</button>';
+  var bv = document.getElementById("b-verif"); if (bv) { bv.style.display = "none"; }
+  var ba = document.getElementById("adulte"); if (ba) { ba.style.display = "none"; }
+  bind("b-next", function () { if (last) { finishMots(); } else { dm.i++; showMot(); window.setTimeout(function () { var b = document.getElementById("b-ecoute"); if (b) { b.click(); } }, 150); } });
+}
+function showMotFeuille() {
+  var it = dm.items[dm.i], total = dm.items.length, vars = variantes(it.mot);
+  var h = '<div class="carte"><span class="gp" style="background:' + GROUPES[dm.gi].c + '">' + GROUPES[dm.gi].nom + '</span>';
+  h += '<div class="suivi">Mot ' + (dm.i + 1) + ' sur ' + total + ' · Dictée ' + dm.d.n + ' · sur feuille</div>';
+  h += '<p class="petit">Touche « Écouter », écris le mot sur ta feuille (avec son article si c\'est un nom), puis montre-le à un adulte.</p>';
+  h += '<button class="bouton" id="b-ecoute">Écouter le mot</button>';
+  h += '<p class="petit" id="mot-msg"></p><div id="retour"></div>';
+  h += '<button class="bouton second" id="b-corr">👀 Adulte : voir le mot</button>';
+  h += '<div id="adulte"></div></div>';
+  h += '<button class="bouton second" id="b-ret">Arrêter</button>';
+  go(h);
+  var msg = document.getElementById("mot-msg");
+  bind("b-ecoute", function () { parler(vars[0], msg, 0.75); });
+  bind("b-ret", function () { stopVoix(); if (dm.dev) { showDevoir(dm.dev); } else { showDicteeGroupe(dm.mi, dm.ti, dm.gi); } });
+  var fait = false;
+  bind("b-corr", function () {
+    document.getElementById("b-corr").style.display = "none";
+    document.getElementById("adulte").innerHTML = '<div class="retour"><strong>' + esc(vars.join(" ou ")) + '</strong></div><p class="petit">L\'adulte choisit :</p><div class="duo"><button class="bouton" id="b-bon">✅ Bon</button><button class="bouton second" id="b-pasbon">❌ Pas bon</button></div>';
+    bind("b-bon", function () { if (fait) { return; } fait = true; valideMot(it, vars, true, "sur feuille"); });
+    bind("b-pasbon", function () { if (fait) { return; } fait = true; valideMot(it, vars, false, "sur feuille"); });
+  });
+}
 function showMot() {
+  if (dm.mode === "feuille") { showMotFeuille(); return; }
   var it = dm.items[dm.i], total = dm.items.length;
-  var h = '<div class="carte carte-saisie"><span class="gp" style="background:' + GROUPES[it.g].c + '">' + GROUPES[dm.gi].nom + '</span>';
+  var h = '<div class="carte carte-saisie"><span class="gp" style="background:' + GROUPES[dm.gi].c + '">' + GROUPES[dm.gi].nom + '</span>';
   h += '<div class="suivi">Mot ' + (dm.i + 1) + ' sur ' + total + ' · Dictée ' + dm.d.n + '</div>';
-  h += '<h2>' + CATS[it.cat].un + '</h2>';
   h += '<p class="petit">Touche « Écouter », puis écris le mot (avec son article si c\'est un nom).</p>';
   h += '<button class="bouton" id="b-ecoute">Écouter le mot</button>';
   h += '<input class="mot" id="mot-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Écris le mot">';
@@ -3370,44 +3427,32 @@ function showMot() {
     verifie = true;
     var ok = false;
     for (var i = 0; i < vars.length; i++) { if (normMot(vars[i]) === rep) { ok = true; } }
-    var key = dm.d.n + "_" + it.mot;
-    if (!state.mots[key]) { state.mots[key] = { n: 0, w: 0 }; }
-    state.mots[key].n++;
-    if (ok) { dm.ok++; } else { state.mots[key].w++; dm.bad.push(vars.join(" ou ")); }
-    dm.rep.push({ q: "Mot " + (dm.i + 1) + " · " + CATS[it.cat].un + " (dictée)", r: cutTxt(inp.value, 60), b: vars.join(" ou "), ok: ok ? 1 : 0 });
-    if (!state.prog) { state.prog = {}; }
-    if (dm.i + 1 < dm.items.length) { state.prog[dm.pk] = { items: dm.items, i: dm.i + 1, ok: dm.ok, bad: dm.bad, rep: dm.rep }; } else { delete state.prog[dm.pk]; }
-    saveState();
-    var m = ok ? '<div class="retour ok"><strong>Bravo ! 🎉</strong> ' + esc(vars.join(" ou ")) + '</div>'
-              : '<div class="retour ko"><strong>Pas grave, on apprend ! 💪</strong> Ça s\'écrit : <strong>' + esc(vars.join(" ou ")) + '</strong></div>';
-    var last = (dm.i === dm.items.length - 1);
-    document.getElementById("retour").innerHTML = m + '<button class="bouton" id="b-next">' + (last ? "Continuer" : "Mot suivant") + '</button>';
-    document.getElementById("b-verif").style.display = "none";
-    bind("b-next", function () { if (last) { finishMots(); } else { dm.i++; showMot(); window.setTimeout(function () { var b = document.getElementById("b-ecoute"); if (b) { b.click(); } }, 150); } });
+    valideMot(it, vars, ok, cutTxt(inp.value, 60));
   });
 }
 function finishMots() {
   stopVoix();
   if (state.prog && dm.pk) { delete state.prog[dm.pk]; }
   var s = pct10(dm.ok, dm.items.length);
-  state.history.push({ h: heureNow(), d: today(), k: "dictee", g: "dictee" + dm.d.n, t: "Dictée " + dm.d.n + " · mots (" + GROUPES[dm.gi].nom + ")", s: s, w: [], e: "", q: "", l: 0 });
+  state.history.push({ h: heureNow(), d: today(), k: "dictee", g: "dictee" + dm.d.n, t: "Dictée " + dm.d.n + " · mots (" + GROUPES[dm.gi].nom + (dm.mode === "feuille" ? ", sur feuille" : "") + ")", s: s, w: [], e: "", q: "", l: 0 });
   if (state.history.length > 200) { state.history = state.history.slice(state.history.length - 200); }
-  logExercice({ id: new Date().getTime(), d: today(), h: heureNow(), k: "dictee", g: "dictee" + dm.d.n, t: "Dictée " + dm.d.n + " · mots (" + GROUPES[dm.gi].nom + ")", s: s, n: dm.items.length, ok: dm.ok, qs: dm.rep || [], w: "", qe: "", tx: "" });
+  logExercice({ id: new Date().getTime(), d: today(), h: heureNow(), k: "dictee", g: "dictee" + dm.d.n, t: "Dictée " + dm.d.n + " · mots (" + GROUPES[dm.gi].nom + (dm.mode === "feuille" ? ", sur feuille" : "") + ")", s: s, n: dm.items.length, ok: dm.ok, qs: dm.rep || [], w: "", qe: "", tx: "" });
   saveState();
-  var etoiles = s >= 10 ? "★★★" : (s >= 8 ? "★★☆" : (s >= 6 ? "★☆☆" : "☆☆☆"));
+  var pc = dm.items.length ? dm.ok / dm.items.length : 0;
+  var etoiles = pc >= 0.9 ? "★★★" : (pc >= 0.7 ? "★★☆" : (pc >= 0.5 ? "★☆☆" : "☆☆☆"));
   var h = '<div class="carte" style="text-align:center"><div class="etoiles">' + etoiles + '</div><div class="note">' + dm.ok + ' / ' + dm.items.length + '</div>';
-  h += '<p>' + (s >= 8 ? "Excellent travail !" : (s >= 6 ? "C'est bien. Encore un petit effort." : "On s'entraîne encore, tu vas y arriver.")) + '</p>';
+  h += '<p>' + (pc >= 0.9 ? "Excellent travail !" : (pc >= 0.7 ? "C'est bien. Encore un petit effort." : "On s'entraîne encore, tu vas y arriver.")) + '</p>';
   if (dm.bad.length) { h += '<p class="petit" style="text-align:left"><strong>Mots à revoir :</strong> ' + esc(dm.bad.join(" · ")) + '</p>'; }
   h += '<button class="bouton" id="b-again">Recommencer avec d\'autres mots</button>';
   h += '<button class="bouton second" id="b-ret">Retour à la dictée</button>';
   h += '<button class="bouton second" id="b-acc">🏠</button></div>';
   go(h);
   var a = dm;
-  bind("b-again", function () { startMots(a.mi, a.ti, a.gi, a.dev ? 15 : undefined, a.dev); });
+  bind("b-again", function () { startMots(a.mi, a.ti, a.gi, a.dev ? 15 : undefined, a.dev, a.mode); });
   bind("b-ret", function () { if (a.dev) { showDevoir(a.dev); } else { showDicteeGroupe(a.mi, a.ti, a.gi); } });
   bind("b-acc", showHome);
 }
-function showDicteeTexte(mi, ti, gi, texte) {
+function showDicteeTexte(mi, ti, gi, texte, devId) {
   var d = DICTEES[MATIERES[mi].themes[ti].idx];
   var phrases = texte.match(/[^.!?]+[.!?]+(?:\s*»)?/g) || [texte];
   for (var p = 0; p < phrases.length; p++) { phrases[p] = phrases[p].replace(/^\s+|\s+$/g, ""); }
@@ -3435,7 +3480,7 @@ function showDicteeTexte(mi, ti, gi, texte) {
     document.getElementById("d-txt").innerHTML = texteVisible ? '<div class="texte-histoire">' + esc(texte) + '</div>' : "";
     document.getElementById("b-voir").textContent = texteVisible ? "Cacher le texte" : "Voir le texte pour me corriger";
   });
-  bind("b-ret", function () { stopVoix(); showDicteeGroupe(mi, ti, gi); });
+  bind("b-ret", function () { stopVoix(); if (devId) { showDevoir(devId); } else { showDicteeGroupe(mi, ti, gi); } });
 }
 
 function showSync(msg) {
