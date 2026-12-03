@@ -2871,6 +2871,19 @@ function showEnvoi() {
   bind("b-ret2", showHome);
 }
 
+function meilleureVoixFr(voices) {
+  var best = null, bs = -1, i, v, l, n, sc;
+  for (i = 0; i < voices.length; i++) {
+    v = voices[i]; l = String(v.lang || "").toLowerCase().replace("_", "-"); n = String(v.name || "").toLowerCase();
+    if (l.indexOf("fr") !== 0) { continue; }
+    sc = 1;
+    if (l === "fr-fr") { sc += 4; }
+    if (/enhanced|premium|am\u00e9lior|haute qualit/.test(n)) { sc += 3; }
+    if (/thomas|am\u00e9lie|amelie|audrey|aur\u00e9lie|marie/.test(n)) { sc += 1; }
+    if (sc > bs) { bs = sc; best = v; }
+  }
+  return best;
+}
 function parler(text, msgEl, rate) {
   var synth = window.speechSynthesis;
   if (!synth || typeof SpeechSynthesisUtterance === "undefined") {
@@ -2881,10 +2894,7 @@ function parler(text, msgEl, rate) {
   if (!t) { msgEl.textContent = "Colle d'abord le message de ton professeur dans la case."; return; }
   synth.cancel();
   var voices = synth.getVoices ? synth.getVoices() : [];
-  var fr = null;
-  for (var i = 0; i < voices.length; i++) {
-    if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("fr") === 0) { fr = voices[i]; break; }
-  }
+  var fr = meilleureVoixFr(voices);
   var parts = t.match(/[^.!?]+[.!?]*/g) || [t];
   for (var j = 0; j < parts.length; j++) {
     var p = parts[j].replace(/^\s+|\s+$/g, "");
