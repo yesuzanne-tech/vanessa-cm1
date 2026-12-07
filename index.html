@@ -2121,6 +2121,7 @@ function themeNom(g) {
   if (g === "quiz") { return "Quiz du jour"; }
   if (g === "genre") { return "Masculin ou féminin"; }
   if (g === "comprehension") { return "Compréhension de texte"; }
+  if (g === "histoires") { return "Histoires"; }
   for (var i = 0; i < MATIERES.length; i++) {
     for (var j = 0; j < MATIERES[i].themes.length; j++) {
       if (MATIERES[i].themes[j].id === g) { return MATIERES[i].themes[j].nom; }
@@ -2142,6 +2143,53 @@ document.getElementById("b-maj").addEventListener("click", function () {
   if (syncActif()) { syncReady = true; syncPull(function () { recharge(); }); } else { recharge(); }
 });
 
+/* ---------- Histoires (lecture + QCM de compréhension) ---------- */
+var HISTOIRES = [
+  { id: "h-jeanne", titre: "Jeanne d'Arc", univers: "Histoire de France",
+    texte: "Jeanne naît vers 1412 à Domrémy, un petit village de l'est de la France. Ses parents sont des paysans. Jeanne garde les moutons, aide aux champs et apprend à coudre et à prier.\n\nÀ cette époque, la France et l'Angleterre se font la guerre depuis très longtemps : c'est la guerre de Cent Ans. Les Anglais occupent une grande partie du pays. Le fils du roi, Charles, n'a pas encore été couronné.\n\nVers l'âge de 13 ans, Jeanne dit entendre des voix. Elles lui demandent de sauver la France et de conduire Charles jusqu'à Reims pour qu'il devienne roi. En 1429, à 17 ans, Jeanne part à Chinon. Elle rencontre Charles et le convainc de lui faire confiance. Il lui confie une armée.\n\nJeanne s'habille en soldat, porte une armure et un étendard blanc. Le 8 mai 1429, elle délivre la ville d'Orléans, attaquée par les Anglais. Quelques mois plus tard, Charles est couronné roi à Reims. Il devient Charles VII.\n\nEn 1430, Jeanne est capturée près de Compiègne par des ennemis du roi. Ils la vendent aux Anglais. Elle est jugée à Rouen, puis condamnée. Le 30 mai 1431, elle meurt sur un bûcher. Elle n'a que 19 ans.\n\nAprès sa mort, un nouveau procès montre qu'elle avait été condamnée injustement. Aujourd'hui, Jeanne d'Arc est un symbole de courage, et la ville d'Orléans la fête chaque année.",
+    qs: [
+      { q: "Où naît Jeanne ?", o: ["À Domrémy", "À Orléans", "À Paris"], a: 0, why: "Jeanne naît à Domrémy, un petit village." },
+      { q: "Quel est le métier de ses parents ?", o: ["Ils sont paysans", "Ils sont soldats", "Ils sont marchands"], a: 0, why: "Ses parents sont des paysans." },
+      { q: "Comment s'appelle la guerre entre la France et l'Angleterre ?", o: ["La guerre de Cent Ans", "La guerre de Mille Ans", "La guerre de Dix Ans"], a: 0, why: "C'est la guerre de Cent Ans." },
+      { q: "Que demandent les voix à Jeanne ?", o: ["De sauver la France et de mener Charles à Reims", "De partir en Angleterre", "De devenir reine"], a: 0, why: "Elles lui demandent de sauver la France et de conduire Charles à Reims." },
+      { q: "Quel âge a Jeanne quand elle part à Chinon ?", o: ["17 ans", "13 ans", "25 ans"], a: 0, why: "En 1429, à 17 ans, Jeanne part à Chinon." },
+      { q: "Que lui confie Charles ?", o: ["Une armée", "Un château", "Un trésor"], a: 0, why: "Charles lui confie une armée." },
+      { q: "Quelle ville Jeanne délivre-t-elle le 8 mai 1429 ?", o: ["Orléans", "Rouen", "Compiègne"], a: 0, why: "Elle délivre la ville d'Orléans." },
+      { q: "Un « étendard », c'est :", o: ["Un drapeau", "Une épée", "Un casque"], a: 0, why: "Jeanne porte un étendard blanc : un drapeau qu'on lève pendant la bataille." },
+      { q: "Que se passe-t-il à Reims ?", o: ["Charles est couronné roi", "Jeanne est capturée", "Jeanne est jugée"], a: 0, why: "À Reims, Charles est couronné et devient Charles VII." },
+      { q: "Vrai ou faux : Jeanne a 30 ans quand elle meurt.", o: VF, a: 1, why: "Faux : elle n'a que 19 ans." }
+    ] }
+];
+function showHistoires() {
+  var h = '<div class="carte"><h2>Histoires</h2><p>Lis l\'histoire à ton rythme, puis réponds aux questions.</p>';
+  for (var i = 0; i < HISTOIRES.length; i++) { h += '<button class="option" id="hi' + i + '">' + esc(HISTOIRES[i].titre) + '</button>'; }
+  h += '</div><button class="bouton second" id="b-ret">Retour</button>';
+  go(h);
+  bind("b-ret", showHome);
+  for (var k = 0; k < HISTOIRES.length; k++) { (function (n) { bind("hi" + n, function () { showLireHistoire(n); }); })(k); }
+}
+function showLireHistoire(i) {
+  var hs = HISTOIRES[i];
+  var h = '<div class="carte"><span class="etiquette">' + esc(hs.univers) + '</span><h2 style="margin-top:10px">' + esc(hs.titre) + '</h2>';
+  var paras = hs.texte.split("\n\n");
+  for (var p = 0; p < paras.length; p++) { h += '<div class="texte-histoire" style="margin-bottom:10px">' + esc(paras[p]) + '</div>'; }
+  h += '<button class="bouton" id="b-qcm">J\'ai fini de lire : les questions</button></div>';
+  h += '<button class="bouton second" id="b-ret">Retour</button>';
+  go(h);
+  bind("b-ret", showHistoires);
+  bind("b-qcm", function () {
+    var ex = {}, k;
+    for (k in hs) { if (hs.hasOwnProperty(k)) { ex[k] = hs[k]; } }
+    ex.qs = [];
+    for (var q = 0; q < hs.qs.length; q++) {
+      var o = hs.qs[q], c = { q: o.q, o: o.o, a: o.a, why: o.why };
+      if (o.o !== VF) { var bonne = o.o[o.a]; c.o = melangeTab(o.o.slice(), Math.random); c.a = c.o.indexOf(bonne); }
+      ex.qs.push(c);
+    }
+    startEx(ex, { kind: "histoire", g: "histoires", back: showHistoires });
+  });
+}
+
 function showHome() {
   ensurePlan();
   var c = state.comp;
@@ -2152,6 +2200,7 @@ function showHome() {
   else if (faitComp) { h += '<p><span class="pastille">Fait aujourd\'hui</span> Bravo ! Tu peux lire autant de textes que tu veux.</p>'; }
   else { h += '<p>Lis autant de textes que tu veux.</p>'; }
   h += '<button class="bouton" id="b-comp">' + (!c.test ? "Faire le test de départ" : (faitComp ? "Lire un autre texte" : "Lire un texte")) + '</button></div>';
+  h += '<div class="carte"><h2>Histoires</h2><p>Lis une histoire, puis réponds aux questions.</p><button class="bouton" id="b-hist">Lire une histoire</button></div>';
   var qz = state.quiz, fait = (qz.last === isoToday());
   var encQ = encGet("quiz");
   h += '<div class="carte quiz"><h2>Quiz du jour</h2>';
@@ -2172,6 +2221,7 @@ function showHome() {
   h += '<button class="bouton second" id="b-prof">Message de mon professeur</button>';
   go(h);
   bind("b-comp", showComp);
+  bind("b-hist", showHistoires);
   bind("b-quiz", function () { startQuiz(fait); });
   bind("b-quiz-reprise", function () { lancerSerie("quiz"); });
   bind("b-dev", ouvreDevoirs);
