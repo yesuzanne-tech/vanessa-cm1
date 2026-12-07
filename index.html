@@ -2692,16 +2692,16 @@ function showQuestion() {
 
 /* Le texte reste visible pendant le résumé tant que le niveau de l'histoire est inférieur ou égal à cette valeur.
    Pour le retirer à partir du niveau 4 : laisser 3. Pour le retirer plus tôt ou plus tard : changer le chiffre. */
-var RELIRE_JUSQU_NIVEAU = 3;
+var RELIRE_JUSQU_NIVEAU = 99;
 function showWritten() {
   var ex = cur.ex, ctx = cur.ctx;
   var h = '<div class="carte">';
   h += '<h2>Dernière étape</h2>';
-  h += '<p>' + esc(ex.ecrit) + '</p>';
   if (ex.texte && (!ctx.lvl || ctx.lvl <= RELIRE_JUSQU_NIVEAU)) {
     h += '<p class="petit"><strong>Relis l\'histoire si tu en as besoin :</strong></p>';
     h += '<div class="texte-histoire">' + esc(ex.texte) + '</div>';
   }
+  h += '<p><strong>' + esc(ex.ecrit) + '</strong></p>';
   h += '<p class="petit"><strong>Tu peux parler :</strong> touche le petit micro du clavier de l\'iPad et dis ta phrase. Relis ce qui est écrit. Si ce n\'est pas bon, touche « Effacer et redire » et recommence. <em>Pas de micro sur le clavier ? Tape ta phrase avec les lettres, ou demande à un adulte d\'activer la dictée dans Réglages &gt; Général &gt; Clavier.</em></p>';
   h += '<textarea id="ecrit" aria-label="Ta réponse"></textarea>';
   h += '<button class="bouton second" id="b-redire">Effacer et redire ma phrase</button>';
