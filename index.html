@@ -2280,8 +2280,10 @@ function showHome() {
 /* Pour ajouter un devoir : une ligne dans DEVOIRS { id, date: "AAAA-MM-JJ" (jour pour lequel il est donné), titre, lecons: [ids] }.
    Le module n'est actif que jusqu'à cette date incluse ; sans devoir actif, le bouton est grisé. */
 var DEVOIRS = [
-  { id: "d20261215", date: "2026-12-15", titre: "Devoirs du mardi 15 décembre", lecons: ["o11", "calc5", "calc6"], dictee: 11, groupe: 1,
-    texte: [["Orthographe", "Apprendre O11 et les mots de la dictée 11."], ["Nombres et calculs", "Apprendre CALC 5 et 6 et faire le problème du cahier d'exercice."]] }
+  { id: "d20261217", date: "2026-12-17", titre: "Devoirs du jeudi 17 décembre", lecons: ["o11", "num6", "num7"], dictee: 11, groupe: 1,
+    texte: [["Orthographe", "Apprendre O11 et les mots de la dictée 11."], ["Numération", "Revoir NUM 6 et 7 et finir le tableau sur les fractions."]] },
+  { id: "d20261218", date: "2026-12-18", titre: "Devoirs du vendredi 18 décembre", lecons: ["v3", "v4"], dictee: 11, groupe: 1,
+    texte: [["Orthographe", "Dictée bilan n°11."], ["Vocabulaire", "Apprendre V3 et V4."]] }
 ];
 var NB_DEV_SERIES = 5, NB_DEV_Q = 10;
 var NOMS_JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], NOMS_MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
